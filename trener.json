@@ -1,0 +1,3533 @@
+{
+  "name": "trener",
+  "nodes": [
+    {
+      "parameters": {
+        "chatId": "={{ $json.callback_query.from.id }}",
+        "text": "ЧЁ ЛОХ ЧТО ЛИ",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Начать зарядку 🏋️",
+                    "additionalFields": {
+                      "callback_data": "start_morning"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2608,
+        1104
+      ],
+      "id": "c692fdc5-d878-4b92-bc10-11e8c8dcc9ee",
+      "name": "Отмена переноса",
+      "webhookId": "684822be-839a-4f60-950b-9c6941fe3039",
+      "credentials": {
+        "telegramApi": {
+          "id": "MwEVoGLfsFvWMF7g",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9ba0a035-4989-4a13-9ea7-1af0ce0ac692",
+              "name": "today",
+              "value": "={{ new Date().toLocaleDateString('ru-RU', { timeZone: 'Asia/Yekaterinburg' }) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2640,
+        -1904
+      ],
+      "id": "d906455e-d621-4fdf-88c6-0284917962af",
+      "name": "дата"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Расписание",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "дата",
+              "lookupValue": "={{ $json.today }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1824,
+        -1744
+      ],
+      "id": "8c174518-4ad3-436d-8750-6ef9bcdf4de9",
+      "name": "рассписание",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -3008,
+        512
+      ],
+      "id": "1b62249d-8359-467b-b164-7ddb97574ba6",
+      "name": "срабатывает на кнопки",
+      "webhookId": "02d4b49e-2e3b-499f-8c90-bc17398c71ac",
+      "notesInFlow": false,
+      "retryOnFail": false,
+      "credentials": {
+        "telegramApi": {
+          "id": "MwEVoGLfsFvWMF7g",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ade29643-cea0-4997-82e9-05e36ef6234c",
+                    "leftValue": "={{ $json.callback_query.data }}",
+                    "rightValue": "=start_training_16",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "начать дневную"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a3561664-ea31-44cf-9621-ffaeea68f366",
+                    "leftValue": "={{$json.callback_query.data}}",
+                    "rightValue": "emergency_training",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Экстренный запуск"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7fe4edbb-c69c-4305-9532-6a5dc50f0364",
+                    "leftValue": "={{$json.callback_query.data}}",
+                    "rightValue": "delay_training_60",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "=перенос на час"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "fd13782e-3ac9-4373-a540-dd4848b1bf48",
+                    "leftValue": "={{$json.callback_query.data}}",
+                    "rightValue": "=следующие_training",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "следующее упражнение ДНЕВНОЕ"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b9f08c37-5b21-4803-9ea5-48ce11381aea",
+                    "leftValue": "={{$json.callback_query.data}}",
+                    "rightValue": "=start_zaryadka",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "начать зарядку"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "9c44f7a7-7d3a-4869-a7ae-7992d591e66c",
+                    "leftValue": "={{$json.callback_query.data}}",
+                    "rightValue": "следующие_morning",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "следующее упражнение УТРО"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "4af39b4b-320c-4e3b-b071-0c52dc67ee3f",
+                    "leftValue": "={{$json.callback_query.data}}",
+                    "rightValue": "lox",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "lox"
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -2752,
+        448
+      ],
+      "id": "32d741fc-70ea-45cf-a0c1-28788d679743",
+      "name": "Роутер",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "chatId": "=={{ $('срабатывает на кнопки').item.json.callback_query.message.chat.id }}",
+        "text": "=={{ $('Next_exercise_16').item.json.text }}",
+        "replyMarkup": "={{ $('Next_exercise_16').item.json.showButton ? 'inlineKeyboard' : 'none' }}",
+        "forceReply": {},
+        "replyKeyboardOptions": {},
+        "replyKeyboardRemove": {},
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "MarkdownV2"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1552,
+        -640
+      ],
+      "id": "de377968-d185-49bc-b9c4-9f07da4149f9",
+      "name": "без_видео_упр",
+      "webhookId": "f4544bed-ef40-49ac-869a-02ba97e48839",
+      "credentials": {
+        "telegramApi": {
+          "id": "MwEVoGLfsFvWMF7g",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Расписание",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "дата",
+              "lookupValue": "={{ $json.currentDate }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2048,
+        -1280
+      ],
+      "id": "07a73287-bc7c-49ed-a4d7-c246b6f69c32",
+      "name": "Расписание_тренеровка",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1594d120-bf76-4e94-b89a-3a038bc5ba65",
+              "name": "currentDate",
+              "value": "={{ new Date().toLocaleDateString('ru-RU', { timeZone: 'Asia/Yekaterinburg' }) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2256,
+        -1280
+      ],
+      "id": "a8f3c574-a082-43ea-af79-c25cde9e210b",
+      "name": "Дата_тренеровка"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_ADMIN_CHAT_ID",
+        "text": "=Время для дневной тренировки 💪\n\nГруппы: \n{{ $('Расписание_тренеровка').all()[0].json['группы_мышц']}}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Начать  тренировку",
+                    "additionalFields": {
+                      "callback_data": "start_training_16"
+                    }
+                  },
+                  {
+                    "text": "Перенести на 1 час",
+                    "additionalFields": {
+                      "callback_data": "delay_training_60"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -656,
+        -1472
+      ],
+      "id": "c399c99e-5d8e-4688-b167-e060c4ff7562",
+      "name": "Пора тренироваться",
+      "webhookId": "d862c65b-9096-432c-a002-902dda5d129d",
+      "retryOnFail": false,
+      "notesInFlow": false,
+      "credentials": {
+        "telegramApi": {
+          "id": "MwEVoGLfsFvWMF7g",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Запуск бота 04:00\n",
+        "height": 592,
+        "width": 2656,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2880,
+        -2176
+      ],
+      "id": "46299cb9-3868-4d40-bbf7-c0d078a9c4e7",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Берём первую (и единственную) строку state_тренировка\nconst row = $json;\n\n// Получаем строку: \"Грудь + трицепс + пресс\"\nconst raw = row['группы_мышц'] || '';\n\n// Разбиваем\nconst groups = raw\n  .split('+')\n  .map(s => s.trim())\n  .filter(s => s.length > 0);\n\n// Возвращаем массив групп мышц\nreturn [{\n  json: {\n    groups,\n    raw\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1728,
+        -1472
+      ],
+      "id": "9b55762a-67c4-40e6-91f4-a591bfbf4cc1",
+      "name": "Split_groups_тренеровка"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1156227482,
+          "mode": "list",
+          "cachedResultName": "БАЗА",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=1156227482"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1504,
+        -1472
+      ],
+      "id": "1f78bfbe-f3f1-4ec7-8983-0cc9a654e365",
+      "name": "БАЗА_тренировка",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ====== INPUT ======\nconst groups = $('Split_groups_тренеровка').first().json.groups;\nconst rows = $('БАЗА_тренировка').all().map(i => i.json);\n\n// ====== HELPERS ======\nconst clean = v => String(v ?? \"\").trim();\n\nfunction shuffle(arr) {\n  const a = [...arr];\n  for (let i = a.length - 1; i > 0; i--) {\n    const j = Math.floor(Math.random() * (i + 1));\n    [a[i], a[j]] = [a[j], a[i]];\n  }\n  return a;\n}\n\nfunction sortNumeric(arr, key) {\n  return arr.sort((a, b) => Number(a[key] || 0) - Number(b[key] || 0));\n}\n\nfunction getIdInfo(row) {\n  const komplex = clean(row[\"col_9\"]);\n  const set = clean(row[\"col_11\"]);\n  if (komplex) return { id: komplex, type: \"komplex\", orderKey: \"col_10\" };\n  if (set) return { id: set, type: \"set\", orderKey: \"col_12\" };\n  return null;\n}\n\nconst result = [];\n\nfor (const group of groups) {\n  const groupRows = rows.filter(r => clean(r[\"Группа\"]) === clean(group));\n\n  if (!groupRows.length) {\n    result.push({ group, exercises: [], error: \"EMPTY_GROUP\" });\n    continue;\n  }\n\n  const idMap = {};\n  for (const row of groupRows) {\n    const info = getIdInfo(row);\n    if (!info) continue;\n    if (!idMap[info.id]) {\n      idMap[info.id] = { type: info.type, orderKey: info.orderKey, rows: [] };\n    }\n    idMap[info.id].rows.push(row);\n  }\n\n  const ids = Object.keys(idMap);\n  if (!ids.length) {\n    result.push({ group, exercises: [], error: \"NO_IDS\" });\n    continue;\n  }\n\n  const randomId = shuffle(ids)[0];\n  const data = idMap[randomId];\n  const exercises = sortNumeric([...data.rows], data.orderKey);\n\n  result.push({\n    group,\n    selectedId: randomId,\n    type: data.type,\n    exercises\n  });\n}\n\nreturn [{ json: { groups, result } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1296,
+        -1472
+      ],
+      "id": "89e6ce96-1beb-4e42-beed-d9e7edc2749d",
+      "name": "Code_тренировка"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 987979423,
+          "mode": "list",
+          "cachedResultName": "state_тренировка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=987979423"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2576,
+        -752
+      ],
+      "id": "fe053272-66ba-4090-8f1c-95ddd3fbdf18",
+      "name": "Read_state_training_router",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all();\nlet data = [];\nlet groups = [];\n\ntry {\n  const raw = rows[0].json.json;\n  const parsed = JSON.parse(raw);\n  groups = parsed;\n\n  parsed.forEach(group => {\n    if (group.exercises && Array.isArray(group.exercises)) {\n      group.exercises.forEach(ex => {\n        data.push({ ...ex, _groupType: group.type, _groupId: group.selectedId });\n      });\n    }\n  });\n} catch (e) {\n  return [{ json: { error: true } }];\n}\n\nconst index = Number(rows[0].json.index || 1);\nconst total = data.length;\nconst safeIndex = index > total ? 1 : index;\nconst exercise = data[safeIndex - 1];\nconst currentType = exercise._groupType;\nconst currentGroupId = exercise._groupId;\n\nconst groupExercises = data.filter(e => e._groupId === currentGroupId);\nconst positionInGroup = groupExercises.findIndex(e => e.row_number === exercise.row_number) + 1;\nconst isLastInGroup = positionInGroup === groupExercises.length;\n\nlet nextGroupType = null;\nlet nextGroupId = null;\nif (safeIndex < total) {\n  const nextEx = data[safeIndex];\n  nextGroupType = nextEx._groupType;\n  nextGroupId = nextEx._groupId;\n}\n\nconst setExercisesFromCurrent = currentType === 'set'\n  ? groupExercises.slice(positionInGroup - 1)\n  : [];\n\nreturn [{\n  json: {\n    exercise,\n    index: safeIndex,\n    total,\n    currentType,\n    currentGroupId,\n    positionInGroup,\n    isLastInGroup,\n    nextGroupType,\n    nextGroupId,\n    setExercisesFromCurrent,\n    allExercises: data\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2368,
+        -752
+      ],
+      "id": "34678ae5-8df9-49db-ab05-bbe2da78a179",
+      "name": "Parse_state_тренеровка"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 987979423,
+          "mode": "list",
+          "cachedResultName": "state_тренировка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=987979423"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "groups": "={{ $json.groups }}",
+            "row_number": 2,
+            "json": "={{ $json.json }}",
+            "index": "={{ $json.index }}",
+            "created": "={{ $json.created }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "groups",
+              "displayName": "groups",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created",
+              "displayName": "created",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "index",
+              "displayName": "index",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "json",
+              "displayName": "json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "delay_until",
+              "displayName": "delay_until",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -880,
+        -1472
+      ],
+      "id": "7e04b7cd-b393-4b02-94ff-298172875ee4",
+      "name": "state_тренировка",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Берём то, что сформировала твоя ветка 16:00\nconst input = $json.result;\n\n// Проверка\nif (!Array.isArray(input)) {\n  return [{ error: \"RESULT_NOT_ARRAY\", received: input }];\n}\n\n// Формируем строку групп\nconst allGroups = input\n  .map(g => g.group)\n  .join(\", \");\n\n// Сохраняем JSON корректно\nconst jsonString = JSON.stringify(input, null, 2);\n\n// Отдаём на Google Sheets\nreturn [{\n  json: {\n    groups: allGroups,\n    created: \"TRUE\",\n    index: 0,\n    json: jsonString\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1088,
+        -1472
+      ],
+      "id": "2cff997c-a380-4423-88ff-4e6556573b37",
+      "name": "Prepare_state_16"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const COL_TITLE = 'col_2';\nconst COL_VIDEO = 'col_6';\nconst COL_DESC  = 'col_7';\nconst COL_SETS  = 'col_3';\nconst COL_REPS  = 'col_4';\nconst COL_REST  = 'col_5';\n\nconst esc = (s) => String(s ?? '')\n  .replace(/([_*\\[\\]()~`>#+=\\-|{}.!\\\\])/g, '\\\\$1');\n\nconst item = $input.item.json;\nconst row = item.exercise || {};\nconst index = Number(item.index) || 1;\nconst total = Number(item.total) || 1;\nconst currentType = item.currentType || 'komplex';\nconst currentGroupId = item.currentGroupId || '';\nconst isLastInGroup = item.isLastInGroup || false;\nconst nextGroupType = item.nextGroupType || null;\n\nif (!row || Object.keys(row).length === 0) {\n  return { json: { error: 'NO_EXERCISE_IN_INPUT' } };\n}\n\nconst title    = row[COL_TITLE] ?? '';\nconst rawVideo = String(row[COL_VIDEO] ?? '').trim();\nconst desc     = row[COL_DESC]  ?? '';\nconst sets     = row[COL_SETS]  ?? '';\nconst reps     = row[COL_REPS]  ?? '';\nconst rest     = row[COL_REST]  ?? '';\n\nlet videoUrl = '';\nif (rawVideo) {\n  const match = rawVideo.match(/\\/d\\/([^/]+)/);\n  if (match && match[1]) {\n    const id = match[1].trim();\n    if (id.length >= 10 && id.length <= 80) {\n      videoUrl = `https://drive.google.com/uc?export=download&id=${id}`;\n    }\n  }\n}\n\nconst typeLabel = currentType === 'set' ? `Сет: ${currentGroupId}` : `Комплекс: ${currentGroupId}`;\n\nlet nextButtonText = 'следующее ➡️';\nif (isLastInGroup && nextGroupType) {\n  nextButtonText = nextGroupType === 'set' ? 'следующий сет ➡️' : 'следующий комплекс ➡️';\n}\n\nconst showButton = currentType === 'komplex' || isLastInGroup;\n\nconst text =\n  `*Упражнение ${esc(index)} из ${esc(total)}*\\n` +\n  `_${esc(typeLabel)}_\\n\\n` +\n  `*${esc(title)}*\\n\\n` +\n  `*Подходы:* ${esc(sets)}\\n` +\n  `*Повторения:* ${esc(reps)}\\n` +\n  `*Отдых:* ${esc(rest)}\\n\\n` +\n  `${esc(desc)}`;\n\nconst isLast = index >= total;\nconst nextIndex = isLast ? index : index + 1;\n\nreturn {\n  json: {\n    exercise: row,\n    index,\n    total,\n    nextIndex,\n    isLast,\n    isLastInGroup,\n    nextGroupType,\n    currentType,\n    currentGroupId,\n    nextButtonText,\n    showButton,\n    text,\n    videoUrl,\n  },\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1968,
+        -752
+      ],
+      "id": "e635eca1-985a-4cc7-9371-27a299479a51",
+      "name": "Next_exercise_16"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 987979423,
+          "mode": "list",
+          "cachedResultName": "state_тренировка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=987979423"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": 2,
+            "index": "={{ $('Next_exercise_16').item.json.nextIndex }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "groups",
+              "displayName": "groups",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created",
+              "displayName": "created",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "index",
+              "displayName": "index",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "json",
+              "displayName": "json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "delay_until",
+              "displayName": "delay_until",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1344,
+        -752
+      ],
+      "id": "b9052aa1-cc2c-417f-a550-010ee55eb758",
+      "name": "Update_state_training",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Смещение относительно UTC для Екатеринбурга\nconst OFFSET_HOURS = 5;\n\n// Берём текущее время сервера (UTC)\nconst serverNow = new Date();\n\n// Приводим к локальному времени пользователя\nconst localNow = new Date(serverNow.getTime() + OFFSET_HOURS * 60 * 60 * 1000);\n\n// Прибавляем 1 час для переноса\nlocalNow.setHours(localNow.getHours() + 1);\n\n// Форматируем в YYYY-MM-DD HH:MM\nconst yyyy = localNow.getFullYear();\nconst mm = String(localNow.getMonth() + 1).padStart(2, '0');\nconst dd = String(localNow.getDate()).padStart(2, '0');\nconst hh = String(localNow.getHours()).padStart(2, '0');\nconst min = String(localNow.getMinutes()).padStart(2, '0');\n\nconst delayString = `${yyyy}-${mm}-${dd} ${hh}:${min}`;\n\nreturn [{\n  json: {\n    delay_until: delayString\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2352,
+        112
+      ],
+      "id": "55845b9b-f9dd-4339-88ef-5355195c8802",
+      "name": "перенос+1_час"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.callback_query.message.chat.id }}",
+        "text": "=Окей, переношу тренировку на час",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Экстренный запуск ⚡️",
+                    "additionalFields": {
+                      "callback_data": "emergency_training"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -2544,
+        112
+      ],
+      "id": "de76b468-3736-4843-8300-d7b3bd7deb81",
+      "name": "оповещение_переносе",
+      "webhookId": "6ad4908d-7edf-4f05-827b-6494bbb0912d",
+      "credentials": {
+        "telegramApi": {
+          "id": "MwEVoGLfsFvWMF7g",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Зарядка с запуска 04:00\n",
+        "height": 480,
+        "width": 2304,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2592,
+        320
+      ],
+      "id": "4cef3b56-5142-476b-950a-eb7a9d367f25",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Запуск бота 15:00\n",
+        "height": 528,
+        "width": 2224,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2576,
+        -1536
+      ],
+      "id": "2469995a-dc35-488c-84bc-3468cb0baa08",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Перенести зарядку\n",
+        "height": 208,
+        "width": 288,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2704,
+        1040
+      ],
+      "id": "436b67e2-d82c-4f42-8b48-7b22b42425b8",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Перенести на 1 час тренировку\n",
+        "height": 528,
+        "width": 1280,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2576,
+        -240
+      ],
+      "id": "ffc7dd27-afe7-4c06-9300-f3c0540f183c",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Тренировочная ветка от триггера 15:00\n",
+        "height": 672,
+        "width": 2176
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -2592,
+        -960
+      ],
+      "id": "1017681b-352d-48d8-a68a-023e262e1b63",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1461014336,
+          "mode": "list",
+          "cachedResultName": "state_zaryadka",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=1461014336"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": 2,
+            "groups": "={{ $json.groups }}",
+            "created": "={{ $json.created }}",
+            "index": "={{ $json.index }}",
+            "json": "={{ $json.json }}",
+            "день": "={{ $json.день }}",
+            "дата": "={{ $json.дата }}",
+            "группы_мышц": "={{ $json.группы_мышц }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "groups",
+              "displayName": "groups",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "created",
+              "displayName": "created",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "index",
+              "displayName": "index",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "json",
+              "displayName": "json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "день",
+              "displayName": "день",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "дата",
+              "displayName": "дата",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "группы_мышц",
+              "displayName": "группы_мышц",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -800,
+        -1904
+      ],
+      "id": "46e8a2b6-78e8-48ad-92fd-3ca33e2ee761",
+      "name": "state_zaryadka",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst input = data.result;\n\nif (!Array.isArray(input)) {\n  return [{ json: { error: \"RESULT_NOT_ARRAY\", received: input } }];\n}\n\nconst allGroups = input\n  .map(g => g.group)\n  .join(\", \");\n\nconst jsonString = JSON.stringify(input, null, 2);\n\nreturn [{\n  json: {\n    groups: allGroups,\n    created: \"TRUE\",\n    index: 0,\n    json: jsonString,\n    день: data.день || '',\n    дата: data.дата || '',\n    группы_мышц: data.группы_мышц || '',\n    Утро: data.Утро || ''\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -960,
+        -1904
+      ],
+      "id": "32da02a0-f232-41cf-8975-0238272a9f74",
+      "name": "Prepare_state_05"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ====== INPUT ======\nconst rows = $('zaryadka').all().map(i => i.json);\nconst schedule = $('Pass_schedule_data').first().json;\n\n// ====== HELPERS ======\nconst clean = v => String(v ?? \"\").trim();\n\nfunction shuffle(arr) {\n  const a = [...arr];\n  for (let i = a.length - 1; i > 0; i--) {\n    const j = Math.floor(Math.random() * (i + 1));\n    [a[i], a[j]] = [a[j], a[i]];\n  }\n  return a;\n}\n\nfunction sortNumeric(arr, key) {\n  return arr.sort((a, b) => Number(a[key] || 0) - Number(b[key] || 0));\n}\n\n// ====== Определяем ID и тип каждой строки ======\nfunction getIdInfo(row) {\n  const komplex = clean(row[\"комплекс_id\"]);\n  const set = clean(row[\"сет_id\"]);\n  if (komplex) return { id: komplex, type: \"komplex\", orderKey: \"порядок в комплексе \" };\n  if (set) return { id: set, type: \"set\", orderKey: \"порядок в сете \" };\n  return null;\n}\n\n// ====== Собираем все уникальные ID ======\nconst idMap = {};\n\nfor (const row of rows) {\n  const info = getIdInfo(row);\n  if (!info) continue;\n  if (!idMap[info.id]) {\n    idMap[info.id] = { type: info.type, orderKey: info.orderKey, rows: [] };\n  }\n  idMap[info.id].rows.push(row);\n}\n\n// ====== Разделяем на пресс и основные ======\nconst pressIds = [];\nconst mainIds = [];\n\nfor (const [id, data] of Object.entries(idMap)) {\n  if (id.toUpperCase().includes(\"PRESS\")) {\n    pressIds.push(id);\n  } else {\n    mainIds.push(id);\n  }\n}\n\n// ====== СБОРКА РЕЗУЛЬТАТА ======\nconst result = [];\n\nif (mainIds.length) {\n  const randomMainId = shuffle(mainIds)[0];\n  const data = idMap[randomMainId];\n  const exercises = sortNumeric([...data.rows], data.orderKey);\n  result.push({\n    group: \"Зарядка\",\n    selectedId: randomMainId,\n    type: data.type,\n    exercises,\n  });\n}\n\nif (pressIds.length) {\n  const randomPressId = shuffle(pressIds)[0];\n  const data = idMap[randomPressId];\n  const exercises = sortNumeric([...data.rows], data.orderKey);\n  result.push({\n    group: \"Пресс\",\n    selectedId: randomPressId,\n    type: data.type,\n    exercises,\n  });\n}\n\n// ====== ВОЗВРАТ С ПОЛЯМИ РАСПИСАНИЯ ======\nreturn [{\n  json: {\n    result,\n    день: schedule['день'] || '',\n    дата: schedule['дата'] || '',\n    группы_мышц: schedule['группы_мышц'] || '',\n    Утро: schedule['Утро'] || ''\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1120,
+        -1904
+      ],
+      "id": "6ba48fb3-53fc-4cd7-96dc-99fbe76c31d7",
+      "name": "Code_zaryadka"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1461014336,
+          "mode": "list",
+          "cachedResultName": "state_zaryadka",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=1461014336"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2464,
+        528
+      ],
+      "id": "2a0c8b14-de09-4eef-88ec-ef47396882b3",
+      "name": "Read_state_zaryadka_router",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all();\nlet data = [];\nlet groups = [];\n\ntry {\n  const raw = rows[0].json.json;\n  const parsed = JSON.parse(raw);\n  groups = parsed;\n\n  parsed.forEach(group => {\n    if (group.exercises && Array.isArray(group.exercises)) {\n      group.exercises.forEach(ex => {\n        data.push({ ...ex, _groupType: group.type, _groupId: group.selectedId });\n      });\n    }\n  });\n} catch (e) {\n  return [{ json: { error: true } }];\n}\n\nconst index = Number(rows[0].json.index || 1);\nconst total = data.length;\nconst safeIndex = index > total ? 1 : index;\n\nconst exercise = data[safeIndex - 1];\nconst currentType = exercise._groupType;\nconst currentGroupId = exercise._groupId;\n\n// Все упражнения текущей группы\nconst groupExercises = data.filter(e => e._groupId === currentGroupId);\nconst positionInGroup = groupExercises.findIndex(e => e.row_number === exercise.row_number) + 1;\nconst isLastInGroup = positionInGroup === groupExercises.length;\n\n// Тип следующей группы\nlet nextGroupType = null;\nlet nextGroupId = null;\nif (safeIndex < total) {\n  const nextEx = data[safeIndex];\n  nextGroupType = nextEx._groupType;\n  nextGroupId = nextEx._groupId;\n}\n\n// Если сет — собираем все оставшиеся упражнения сета начиная с текущего\nconst setExercisesFromCurrent = currentType === 'set' \n  ? groupExercises.slice(positionInGroup - 1)\n  : [];\n\nreturn [{\n  json: {\n    exercise,\n    index: safeIndex,\n    total,\n    currentType,\n    currentGroupId,\n    positionInGroup,\n    isLastInGroup,\n    nextGroupType,\n    nextGroupId,\n    setExercisesFromCurrent,\n    allExercises: data\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2256,
+        528
+      ],
+      "id": "63d8d0d8-2aca-451e-8537-95e70aa2c9fc",
+      "name": "Parse_state_zaryadka"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const COL_TITLE = 'упражнение';\nconst COL_VIDEO = 'видео ';\nconst COL_DESC  = 'описание ';\nconst COL_SETS  = 'подходы ';\nconst COL_REPS  = 'повторения ';\nconst COL_REST  = 'отдых';\n\nconst esc = (s) => String(s ?? '')\n  .replace(/([_*\\[\\]()~`>#+=\\-|{}.!\\\\])/g, '\\\\$1');\n\nconst item = $input.item.json;\nconst row = item.exercise || {};\nconst index = Number(item.index) || 1;\nconst total = Number(item.total) || 1;\nconst currentType = item.currentType || 'komplex';\nconst currentGroupId = item.currentGroupId || '';\nconst isLastInGroup = item.isLastInGroup || false;\nconst nextGroupType = item.nextGroupType || null;\n\nif (!row || Object.keys(row).length === 0) {\n  return { json: { error: 'NO_EXERCISE_IN_INPUT' } };\n}\n\nconst title    = row[COL_TITLE] ?? '';\nconst rawVideo = String(row[COL_VIDEO] ?? '').trim();\nconst desc     = row[COL_DESC]  ?? '';\nconst sets     = row[COL_SETS]  ?? '';\nconst reps     = row[COL_REPS]  ?? '';\nconst rest     = row[COL_REST]  ?? '';\n\nlet videoUrl = '';\nif (rawVideo) {\n  const match = rawVideo.match(/\\/d\\/([^/]+)/);\n  if (match && match[1]) {\n    const id = match[1].trim();\n    if (id.length >= 10 && id.length <= 80) {\n      videoUrl = `https://drive.google.com/uc?export=download&id=${id}`;\n    }\n  }\n}\n\n// Подпись типа\nconst typeLabel = currentType === 'set' ? `Сет: ${currentGroupId}` : `Комплекс: ${currentGroupId}`;\n\n// Текст кнопки следующего\nlet nextButtonText = 'следующее ➡️';\nif (isLastInGroup && nextGroupType) {\n  nextButtonText = nextGroupType === 'set' ? 'следующий сет ➡️' : 'следующий комплекс ➡️';\n}\n\nconst text =\n  `*Упражнение ${esc(index)} из ${esc(total)}*\\n` +\n  `_${esc(typeLabel)}_\\n\\n` +\n  `*${esc(title)}*\\n\\n` +\n  `*Подходы:* ${esc(sets)}\\n` +\n  `*Повторения:* ${esc(reps)}\\n` +\n  `*Отдых:* ${esc(rest)}\\n\\n` +\n  `${esc(desc)}`;\n\nconst isLast = index >= total;\nconst nextIndex = isLast ? index : index + 1;\nconst showButton = currentType === 'komplex' || isLastInGroup;\nreturn {\n  json: {\n    exercise: row,\n    index,\n    total,\n    nextIndex,\n    isLast,\n    isLastInGroup,\n    nextGroupType,\n    currentType,\n    currentGroupId,\n    nextButtonText,\n    text,\n    videoUrl,\n    showButton,\n  },\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1824,
+        528
+      ],
+      "id": "936da5dc-d09a-473e-8ef7-0af846fbccb7",
+      "name": "Next_exercise_05"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "acd039a5-6529-42df-9ef4-02d3712d5336",
+              "leftValue": "={{ $json.videoUrl }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1648,
+        528
+      ],
+      "id": "f962c04c-d7c0-41ba-bb29-63aff0387ab3",
+      "name": "видео_да/нет05"
+    },
+    {
+      "parameters": {
+        "chatId": "=={{ $('срабатывает на кнопки').item.json.callback_query.from.id }}",
+        "text": "=={{ $('Next_exercise_05').item.json.text }}",
+        "replyMarkup": "={{ $('Next_exercise_05').item.json.showButton ? 'inlineKeyboard' : 'none' }}",
+        "forceReply": {},
+        "replyKeyboardOptions": {},
+        "replyKeyboardRemove": {},
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "MarkdownV2"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1472,
+        624
+      ],
+      "id": "7ac5af69-e01f-4fe0-a31b-33c1e243d21c",
+      "name": "без_видео_упр_05",
+      "webhookId": "f4544bed-ef40-49ac-869a-02ba97e48839",
+      "credentials": {
+        "telegramApi": {
+          "id": "MwEVoGLfsFvWMF7g",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('срабатывает на кнопки').item.json.callback_query.from.id }}",
+        "text": "=Тренировка завершена 🎉\nОтличная работа 💪\nХороший шаг вперёд - продолжай в том же духе!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -480,
+        544
+      ],
+      "id": "74d11642-fc16-4ce8-9696-1f3bbc306397",
+      "name": "завершена_zaryadka",
+      "webhookId": "1d35c7e3-70a7-475d-a373-073cbdb3b281",
+      "credentials": {
+        "telegramApi": {
+          "id": "MwEVoGLfsFvWMF7g",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendVideo",
+        "chatId": "={{ $('срабатывает на кнопки').item.json.callback_query.message.chat.id }}",
+        "file": "={{ $json.videoUrl }}",
+        "replyMarkup": "={{ $('Next_exercise_05').item.json.showButton ? 'inlineKeyboard' : 'none' }}",
+        "forceReply": {},
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $('Next_exercise_05').item.json.nextButtonText }}",
+                    "additionalFields": {
+                      "callback_data": "следующие_morning"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replyKeyboardOptions": {},
+        "replyKeyboardRemove": {},
+        "additionalFields": {
+          "caption": "={{ $('Next_exercise_05').item.json.text }}",
+          "parse_mode": "MarkdownV2"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1472,
+        416
+      ],
+      "id": "b8d22d03-da6b-41bc-b038-78e21ee80837",
+      "name": "видео_упр_zaryadka",
+      "webhookId": "579d9b3a-503c-40e9-90cb-8a7ac75163e5",
+      "credentials": {
+        "telegramApi": {
+          "id": "MwEVoGLfsFvWMF7g",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1461014336,
+          "mode": "list",
+          "cachedResultName": "state_zaryadka",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=1461014336"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": 2,
+            "index": "={{ $('Next_exercise_05').item.json.nextIndex }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "groups",
+              "displayName": "groups",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "created",
+              "displayName": "created",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "index",
+              "displayName": "index",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "json",
+              "displayName": "json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1264,
+        528
+      ],
+      "id": "8c87ea43-3a05-4319-a0e2-bcebdfba5f82",
+      "name": "Update_state_zaryadka",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "90d5f3da-67ba-45d8-860f-4d19aedcd541",
+              "leftValue": "={{ $('Next_exercise_05').item.json.index }}",
+              "rightValue": "={{ $('Next_exercise_05').item.json.total }}",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -624,
+        672
+      ],
+      "id": "b5160d3a-3b5a-4efb-96c3-501492e40b9a",
+      "name": "isLast_05"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "90d5f3da-67ba-45d8-860f-4d19aedcd541",
+              "leftValue": "={{ $('Next_exercise_16').item.json.index }}",
+              "rightValue": "={{ $('Next_exercise_16').item.json.total }}",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -784,
+        -576
+      ],
+      "id": "6c3450c1-61c3-4b74-85d7-42f5b3766f57",
+      "name": "isLast_16"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('срабатывает на кнопки').item.json.callback_query.from.id }}",
+        "text": "=Тренировка завершена 🎉\nОтличная работа 💪\nХороший шаг вперёд - продолжай в том же духе!",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -624,
+        -720
+      ],
+      "id": "e34fc1a3-d5f8-4e50-9c9b-65d430a2f5b3",
+      "name": "завершена_тренировка",
+      "webhookId": "1d35c7e3-70a7-475d-a373-073cbdb3b281",
+      "credentials": {
+        "telegramApi": {
+          "id": "MwEVoGLfsFvWMF7g",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "acd039a5-6529-42df-9ef4-02d3712d5336",
+              "leftValue": "={{ $json.videoUrl }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1776,
+        -752
+      ],
+      "id": "45ff0e8f-e4b1-4adb-b480-db8fe33c43a1",
+      "name": "видео_да/нет_16"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 4 * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -2832,
+        -1904
+      ],
+      "id": "699440ab-255b-45b2-b34d-4d1fdff3fe35",
+      "name": "04:00"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 15 * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -2512,
+        -1280
+      ],
+      "id": "335adeef-1872-453c-89c0-7ab7677be239",
+      "name": "15:00"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1538376132,
+          "mode": "list",
+          "cachedResultName": "config ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=1538376132"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2448,
+        -1904
+      ],
+      "id": "814b8c21-3e57-4ef2-bc10-2ef036320bbc",
+      "name": "Read_config",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== ВХОДНЫЕ ДАННЫЕ =====\nconst today = $('дата').first().json.today;\nconst configRows = $('Read_config').all();\n\n// Парсим config\nconst config = {};\nfor (const row of configRows) {\n  config[row.json.key] = row.json.value;\n}\n\nlet cycleDayIndex = Number(config.cycle_day_index);\nlet muscleGroupIndex = Number(config.muscle_group_index);\nconst lastFilledDate = String(config.last_filled_date).trim();\n\n// ===== ЦИКЛ ДНЕЙ (8 дней) =====\nconst DAY_CYCLE = [\n  'ночь_1', 'ночь_2', 'отсыпной', 'выходной',\n  'день', 'день', 'выходной', 'выходной'\n];\n\n// ===== ЦИКЛ ГРУПП МЫШЦ =====\nconst MUSCLE_CYCLE = [\n  'Ноги + Плечи + Пресс + Допы',\n  'Грудь + Трицепс + Пресс + Допы',\n  'Спина + Бицепс + Пресс + Допы',\n  'Коплекс на всё тело + Пресс + Допы'\n];\n\n// Дни с тренировкой\nconst TRAINING_DAYS = ['ночь_1', 'выходной'];\n\n// Дни с зарядкой (все кроме отсыпного)\nconst NO_ZARYADKA = ['отсыпной'];\n\n// ===== ПАРСИНГ ДАТ =====\nfunction parseDate(str) {\n  const parts = String(str).split('.');\n  if (parts.length === 3) {\n    return new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]));\n  }\n  return null;\n}\n\nfunction formatDate(d) {\n  const dd = String(d.getDate()).padStart(2, '0');\n  const mm = String(d.getMonth() + 1).padStart(2, '0');\n  const yyyy = d.getFullYear();\n  return `${dd}.${mm}.${yyyy}`;\n}\n\nfunction addDays(d, n) {\n  const result = new Date(d);\n  result.setDate(result.getDate() + n);\n  return result;\n}\n\n// ===== ЛОГИКА =====\nconst todayDate = parseDate(today);\nconst lastDate = parseDate(lastFilledDate);\n\nif (!todayDate || !lastDate) {\n  return [{ json: { action: 'skip', error: 'INVALID_DATE', today, lastFilledDate } }];\n}\n\n// Сколько дней нужно заполнить\nconst diffMs = todayDate.getTime() - lastDate.getTime();\nconst daysToFill = Math.floor(diffMs / (24 * 60 * 60 * 1000));\n\nif (daysToFill <= 0) {\n  // Сегодня уже заполнено\n  return [{ json: { action: 'skip', reason: 'ALREADY_FILLED', today, lastFilledDate } }];\n}\n\n// Формируем новые строки (заполняем все пропущенные дни + сегодня)\nconst newRows = [];\nlet newCycleDayIndex = cycleDayIndex;\nlet newMuscleGroupIndex = muscleGroupIndex;\n\nfor (let i = 1; i <= daysToFill; i++) {\n  const date = addDays(lastDate, i);\n  \n  // Сдвигаем индекс цикла дней\n  newCycleDayIndex = (newCycleDayIndex % 8) + 1;\n  const dayType = DAY_CYCLE[newCycleDayIndex - 1];\n  \n  // Определяем зарядку\n  const utro = NO_ZARYADKA.includes(dayType) ? '' : 'Зарядка';\n  \n  // Определяем группы мышц\n  let groups = '';\n  if (TRAINING_DAYS.includes(dayType)) {\n    newMuscleGroupIndex = (newMuscleGroupIndex % 4) + 1;\n    groups = MUSCLE_CYCLE[newMuscleGroupIndex - 1];\n  } else if (dayType === 'отсыпной') {\n    groups = 'ОТДЫХ';\n  }\n  \n  newRows.push({\n    день: dayType,\n    дата: formatDate(date),\n    группы_мышц: groups,\n    Утро: utro\n  });\n}\n\n// Возвращаем результат\nreturn [{\n  json: {\n    action: newRows.length > 0 ? 'fill' : 'skip',\n    newRows,\n    newCycleDayIndex,\n    newMuscleGroupIndex,\n    newLastFilledDate: formatDate(addDays(lastDate, daysToFill))\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2256,
+        -1904
+      ],
+      "id": "90de2224-5a62-403c-b3b3-4c9d7e350fb9",
+      "name": "Auto_fill_schedule"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "dc9e0bff-bba9-4a7c-9985-4435a367abec",
+              "leftValue": "={{ $json.action }}",
+              "rightValue": "=fill",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -2048,
+        -1904
+      ],
+      "id": "abddbd5f-4856-4b3d-b127-dd7080505b47",
+      "name": "Check_need_fill"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $('Auto_fill_schedule').first().json;\nconst rows = data.newRows || [];\n\nif (rows.length === 0) {\n  return [{ json: { skip: true } }];\n}\n\nconst items = rows.map(row => ({\n  json: {\n    день: row.день,\n    дата: row.дата,\n    группы_мышц: row.группы_мышц,\n    Утро: row.Утро\n  }\n}));\n\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1856,
+        -2112
+      ],
+      "id": "ad5f7eac-d37e-46d9-bc97-117bdf7dc3cb",
+      "name": "Prepare_rows"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Расписание",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "день",
+              "displayName": "день",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "дата",
+              "displayName": "дата",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "группы_мышц",
+              "displayName": "группы_мышц",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Утро",
+              "displayName": "Утро",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1680,
+        -2112
+      ],
+      "id": "d087be29-859a-43e6-984d-51805914326a",
+      "name": "Write_schedule",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $('Auto_fill_schedule').first().json;\n\nreturn [\n  {\n    json: {\n      key: 'cycle_day_index',\n      value: String(data.newCycleDayIndex),\n      row_number: 2\n    }\n  },\n  {\n    json: {\n      key: 'muscle_group_index',\n      value: String(data.newMuscleGroupIndex),\n      row_number: 3\n    }\n  },\n  {\n    json: {\n      key: 'last_filled_date',\n      value: data.newLastFilledDate,\n      row_number: 4\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1472,
+        -2112
+      ],
+      "id": "30c408d0-0167-46a5-a946-419884215877",
+      "name": "Prepare_config_update"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1538376132,
+          "mode": "list",
+          "cachedResultName": "config ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=1538376132"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $json.row_number }}",
+            "value": "={{ $json.value }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "key",
+              "displayName": "key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "value",
+              "displayName": "value",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1264,
+        -2112
+      ],
+      "id": "b2dcefaa-e948-48d4-9443-c1c0a68a62ec",
+      "name": "Update_config",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 133986508,
+          "mode": "list",
+          "cachedResultName": "Зарядка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=133986508"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1504,
+        -1744
+      ],
+      "id": "fc52eb78-e50c-4698-b874-97bee6960b51",
+      "name": "zaryadka",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const schedule = $('Pass_schedule_data').first().json;\nconst день = schedule.день;\nconst дата = schedule.дата;\nconst группы = schedule.группы_мышц || '';\nconst prep = $node[\"Prepare_state_05\"].json;\nconst zaryadkaGroups = prep.groups;\n\n// Отсыпной — не тревожим, выходим без данных\nif (день === 'отсыпной') {\n  return [{\n    json: {\n      skip: true,\n      день,\n      дата\n    }\n  }];\n}\n\nconst hasTraining = ['ночь_1', 'выходной'].includes(день);\n\nlet text = `☀ Доброе утро!\\n`;\ntext += `📅 ${дата} | ${день}\\n`;\ntext += `🏋 ${zaryadkaGroups}\\n`;\n\n{\n  text += `Тренировка - ${группы}\\n`;\n}\n\ntext += `\\nНажми кнопку, чтобы начать зарядку!`;\n\nreturn [{\n  json: {\n    text,\n    день,\n    дата,\n    группы_мышц: группы,\n    hasTraining,\n    chatId: 'YOUR_ADMIN_CHAT_ID'\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -608,
+        -1904
+      ],
+      "id": "e160e2a4-a996-4958-8dda-ba1bcdc45fe7",
+      "name": "Build_morning_message"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5cc720e7-afc7-46ab-ba91-82abe2a6d089",
+              "name": "день",
+              "value": "={{ $json['день'] }}",
+              "type": "string"
+            },
+            {
+              "id": "b30cd573-d99b-4f04-a1de-679573510c52",
+              "name": "дата",
+              "value": "={{ $json['дата'] }}",
+              "type": "string"
+            },
+            {
+              "id": "fcaa2e1a-8ead-4c0b-abb8-8101b9c441a4",
+              "name": "группы_мышц",
+              "value": "={{ $json['группы_мышц'] }}",
+              "type": "string"
+            },
+            {
+              "id": "f9b45c29-ab12-4320-a3f9-8d86231ec692",
+              "name": "Утро",
+              "value": "={{ $json['Утро'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1664,
+        -1744
+      ],
+      "id": "8f51742f-88b7-4e42-b7e5-b169efa9ef16",
+      "name": "Pass_schedule_data"
+    },
+    {
+      "parameters": {
+        "chatId": "=YOUR_ADMIN_CHAT_ID",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Начать зарядку  🏋️",
+                    "additionalFields": {
+                      "callback_data": "start_zaryadka"
+                    }
+                  },
+                  {
+                    "text": "Перенести  ⏰",
+                    "additionalFields": {
+                      "callback_data": "lox"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -416,
+        -1904
+      ],
+      "id": "dae38244-0518-43bd-9bb8-6e8b643dc54d",
+      "name": "отправка сообщения",
+      "webhookId": "f5e0f398-d5a0-4115-885b-4c97672da7db",
+      "credentials": {
+        "telegramApi": {
+          "id": "MwEVoGLfsFvWMF7g",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "0dcdbcbf-c7ed-4c88-bf88-048959aa4d34",
+              "leftValue": "={{ $('рассписание').item.json['день'] }}",
+              "rightValue": "отсыпной",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1312,
+        -1744
+      ],
+      "id": "c1686773-3b73-4ae3-945e-09be854776ca",
+      "name": "Check_otsypnoy"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -736,
+        352
+      ],
+      "id": "ef5bc5eb-386f-44e9-a2dc-4ff43b3f81a5",
+      "name": "Wait",
+      "webhookId": "9c51a072-613f-4242-bf14-801ba60d72a9"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1e8f16ff-4235-4e62-b04d-e5d735f5c61e",
+              "leftValue": "={{ $json.currentType }}",
+              "rightValue": "=set",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -2064,
+        528
+      ],
+      "id": "12cba59c-f312-4667-bc05-f962c74ad804",
+      "name": "Check_type_05"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d24b4f00-44cb-47bc-8d62-72196b88eecb",
+              "leftValue": "={{ $json.currentType }}",
+              "rightValue": "set",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "6c2182cd-ecad-47d7-82e2-700c28f95012",
+              "leftValue": "={{ $json.isLastInGroup }}",
+              "rightValue": "is false",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -848,
+        528
+      ],
+      "id": "77eb5556-42a7-4c54-9be8-5ab94af6934a",
+      "name": "Check_auto_continue"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2a0f7d2e-8418-49a7-b922-a79a91657751",
+              "name": "currentType",
+              "value": "={{ $('Next_exercise_05').item.json.currentType }}",
+              "type": "string"
+            },
+            {
+              "id": "9c74f756-7c7b-4d63-b7be-fd7480424f6d",
+              "name": "isLastInGroup",
+              "value": "={{ $('Next_exercise_05').item.json.isLastInGroup }}",
+              "type": "string"
+            },
+            {
+              "id": "098eadb0-68e4-4806-a6a1-1925398e5373",
+              "name": "index",
+              "value": "={{ $('Next_exercise_05').item.json.index }}",
+              "type": "string"
+            },
+            {
+              "id": "1aeb3d6f-df1b-4ad8-9937-2a3dd08c9da7",
+              "name": "total",
+              "value": "={{ $('Next_exercise_05').item.json.total }}",
+              "type": "string"
+            },
+            {
+              "id": "886a3533-91ea-42f6-89e2-be9e13fdfb40",
+              "name": "isLast ",
+              "value": "={{ $('Next_exercise_05').item.json.isLast }}",
+              "type": "string"
+            },
+            {
+              "id": "72ccd0ce-da81-4e87-81a3-4309660c2793",
+              "name": "showButton",
+              "value": "={{ $('Next_exercise_05').item.json.showButton }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1040,
+        528
+      ],
+      "id": "eac73e4c-ba75-4b4c-8aba-1cb82904eb7d",
+      "name": "Pass_exercise_data"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c2187ad6-8fdf-4da7-93e0-2e00891da425",
+              "leftValue": "={{ $json['день'] }}",
+              "rightValue": "выходной",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "841a8063-7c2e-48da-a2ae-9a8a9554b6ac",
+              "leftValue": "={{ $json['день'] }}",
+              "rightValue": "ночь_1",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1856,
+        -1280
+      ],
+      "id": "57c24b60-105e-4f84-8236-900b2794b138",
+      "name": "проверка_тренеровка есть/нет"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c8775441-5b74-4ad1-aa7e-7d427ec932cc",
+              "leftValue": "={{ $json.currentType }}",
+              "rightValue": "set",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -2176,
+        -752
+      ],
+      "id": "e3f69a81-433c-41b7-aa18-338a00fa7779",
+      "name": "Check_type_16"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ef3cf2fe-af6c-4c55-8891-1128f590b984",
+              "name": "currentType",
+              "value": "={{ $('Next_exercise_16').item.json.currentType }}",
+              "type": "string"
+            },
+            {
+              "id": "4e5041fb-0be9-4737-ae27-b47843c8ea4c",
+              "name": "isLastInGroup",
+              "value": "={{ $('Next_exercise_16').item.json.isLastInGroup }}",
+              "type": "string"
+            },
+            {
+              "id": "35d595f6-cfff-4cec-9a6a-6982441c765c",
+              "name": "isLast",
+              "value": "={{ $('Next_exercise_16').item.json.isLast }}",
+              "type": "string"
+            },
+            {
+              "id": "6f721038-306d-46f5-8b6c-ed537a2c11b4",
+              "name": "showButton",
+              "value": "={{ $('Next_exercise_16').item.json.showButton }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1136,
+        -752
+      ],
+      "id": "250b7acd-a93f-448f-b071-f74ce50dca67",
+      "name": "Pass_exercise_data_16"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d0e48f02-46c1-4941-aaad-8d1328f224a9",
+              "leftValue": "={{ $json.currentType }}",
+              "rightValue": "=set",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "578c3258-5e11-4ef6-b66a-d8182d991f7f",
+              "leftValue": "={{ $json.isLastInGroup }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -928,
+        -752
+      ],
+      "id": "0d33cc5e-fadd-41a0-a912-b463d11032e4",
+      "name": "Check_auto_continue_16"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -768,
+        -928
+      ],
+      "id": "a5775ba2-4026-4a97-8e34-bb484dad0646",
+      "name": "Wait1",
+      "webhookId": "0aa9fd00-2b53-4a03-bcf9-37a82ed18acb"
+    },
+    {
+      "parameters": {
+        "operation": "sendVideo",
+        "chatId": "={{ $('срабатывает на кнопки').item.json.callback_query.message.chat.id }}",
+        "file": "={{ $json.videoUrl }}",
+        "replyMarkup": "={{ $('Next_exercise_16').item.json.showButton ? 'inlineKeyboard' : 'none' }}",
+        "forceReply": {},
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $('Next_exercise_16').item.json.nextButtonText }}",
+                    "additionalFields": {
+                      "callback_data": "следующие_training"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "replyKeyboardOptions": {},
+        "replyKeyboardRemove": {},
+        "additionalFields": {
+          "caption": "={{ $('Next_exercise_16').item.json.text }}",
+          "parse_mode": "MarkdownV2"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1552,
+        -896
+      ],
+      "id": "ad66abc1-3c6c-4969-9d7e-d140c0f2a87a",
+      "name": "видео упр.тренеровка",
+      "webhookId": "579d9b3a-503c-40e9-90cb-8a7ac75163e5",
+      "credentials": {
+        "telegramApi": {
+          "id": "MwEVoGLfsFvWMF7g",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 12
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -2544,
+        -64
+      ],
+      "id": "fec3357d-1791-4fbc-819e-499d3bab6116",
+      "name": "триггер 12 мин"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Читаем state_тренировка\nconst row = $input.first().json;\nconst delay = row.delay_until;\n\n// Если delay пустой — ничего не делаем\nif (!delay || delay === '\"\"' || delay.trim() === '') {\n  return [{ json: { ready: false } }];\n}\n\nconst OFFSET_HOURS = 5;\nconst serverNow = new Date();\nconst localNow = new Date(serverNow.getTime() + OFFSET_HOURS * 60 * 60 * 1000);\nconst delayDate = new Date(delay.replace(' ', 'T') + ':00');\nconst ready = localNow >= delayDate;\n\nreturn [{ json: { ready, delay_until: delay } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2144,
+        -64
+      ],
+      "id": "fb3c283e-2004-400d-a62a-e02dd46c8d57",
+      "name": "Check_delay_12"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 987979423,
+          "mode": "list",
+          "cachedResultName": "state_тренировка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=987979423"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2336,
+        -64
+      ],
+      "id": "93677479-17d6-4ef1-8f55-648ffbda809a",
+      "name": "Read_state_тренировка",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "be16d8d5-00fb-4319-a5f1-79efba3e3a4a",
+              "leftValue": "={{ $json.ready }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1936,
+        -64
+      ],
+      "id": "15343af1-ef3b-4b9d-b6c0-e1ede4d3070a",
+      "name": "Check_ready_delay"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 987979423,
+          "mode": "list",
+          "cachedResultName": "state_тренировка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=987979423"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": 2,
+            "delay_until": "={{ $json.delay_until }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "groups",
+              "displayName": "groups",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "created",
+              "displayName": "created",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "index",
+              "displayName": "index",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "json",
+              "displayName": "json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "delay_until",
+              "displayName": "delay_until",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -2144,
+        112
+      ],
+      "id": "9f782106-65c2-43ff-acc0-d7c6d85446dc",
+      "name": "Update_delay_тренировка",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts",
+          "mode": "list",
+          "cachedResultName": "Тренеровка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 987979423,
+          "mode": "list",
+          "cachedResultName": "state_тренировка",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1TYkOgXpCjCQIGkTNyNPJHOV9z3_tY9JUnWPwBGmqtts/edit#gid=987979423"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": 2,
+            "delay_until": "="
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "groups",
+              "displayName": "groups",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "created",
+              "displayName": "created",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "index",
+              "displayName": "index",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "json",
+              "displayName": "json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "delay_until",
+              "displayName": "delay_until",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1760,
+        -224
+      ],
+      "id": "8f9e0bd8-2939-46dd-b03b-5ec5057aef64",
+      "name": "Clear_delay_тренировка",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "8Yb8S5rmiVzhpCj7",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_ADMIN_CHAT_ID",
+        "text": "=Пора начинать тренировку 💪",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Начать тренировку",
+                    "additionalFields": {
+                      "callback_data": "start_training_16"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -1568,
+        -224
+      ],
+      "id": "51249f45-d098-4c3e-8a1b-3beea1fb2048",
+      "name": "Пора_начинать",
+      "webhookId": "352e921b-6d3d-4fc5-adc8-0ffe24059d18",
+      "credentials": {
+        "telegramApi": {
+          "id": "MwEVoGLfsFvWMF7g",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Отмена переноса": {
+      "main": [
+        []
+      ]
+    },
+    "дата": {
+      "main": [
+        [
+          {
+            "node": "Read_config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "рассписание": {
+      "main": [
+        [
+          {
+            "node": "Pass_schedule_data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "срабатывает на кнопки": {
+      "main": [
+        [
+          {
+            "node": "Роутер",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Роутер": {
+      "main": [
+        [
+          {
+            "node": "Read_state_training_router",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read_state_training_router",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "оповещение_переносе",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read_state_training_router",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read_state_zaryadka_router",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read_state_zaryadka_router",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Отмена переноса",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "без_видео_упр": {
+      "main": [
+        [
+          {
+            "node": "Update_state_training",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Дата_тренеровка": {
+      "main": [
+        [
+          {
+            "node": "Расписание_тренеровка",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Расписание_тренеровка": {
+      "main": [
+        [
+          {
+            "node": "проверка_тренеровка есть/нет",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Пора тренироваться": {
+      "main": [
+        []
+      ]
+    },
+    "Split_groups_тренеровка": {
+      "main": [
+        [
+          {
+            "node": "БАЗА_тренировка",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "БАЗА_тренировка": {
+      "main": [
+        [
+          {
+            "node": "Code_тренировка",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code_тренировка": {
+      "main": [
+        [
+          {
+            "node": "Prepare_state_16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read_state_training_router": {
+      "main": [
+        [
+          {
+            "node": "Parse_state_тренеровка",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse_state_тренеровка": {
+      "main": [
+        [
+          {
+            "node": "Check_type_16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "state_тренировка": {
+      "main": [
+        [
+          {
+            "node": "Пора тренироваться",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare_state_16": {
+      "main": [
+        [
+          {
+            "node": "state_тренировка",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Next_exercise_16": {
+      "main": [
+        [
+          {
+            "node": "видео_да/нет_16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update_state_training": {
+      "main": [
+        [
+          {
+            "node": "Pass_exercise_data_16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "перенос+1_час": {
+      "main": [
+        [
+          {
+            "node": "Update_delay_тренировка",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "оповещение_переносе": {
+      "main": [
+        [
+          {
+            "node": "перенос+1_час",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "state_zaryadka": {
+      "main": [
+        [
+          {
+            "node": "Build_morning_message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare_state_05": {
+      "main": [
+        [
+          {
+            "node": "state_zaryadka",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code_zaryadka": {
+      "main": [
+        [
+          {
+            "node": "Prepare_state_05",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read_state_zaryadka_router": {
+      "main": [
+        [
+          {
+            "node": "Parse_state_zaryadka",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse_state_zaryadka": {
+      "main": [
+        [
+          {
+            "node": "Check_type_05",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Next_exercise_05": {
+      "main": [
+        [
+          {
+            "node": "видео_да/нет05",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "видео_да/нет05": {
+      "main": [
+        [
+          {
+            "node": "видео_упр_zaryadka",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "без_видео_упр_05",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "без_видео_упр_05": {
+      "main": [
+        [
+          {
+            "node": "Update_state_zaryadka",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "видео_упр_zaryadka": {
+      "main": [
+        [
+          {
+            "node": "Update_state_zaryadka",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "isLast_05": {
+      "main": [
+        [
+          {
+            "node": "завершена_zaryadka",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "isLast_16": {
+      "main": [
+        [
+          {
+            "node": "завершена_тренировка",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "видео_да/нет_16": {
+      "main": [
+        [
+          {
+            "node": "видео упр.тренеровка",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "без_видео_упр",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04:00": {
+      "main": [
+        [
+          {
+            "node": "дата",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "15:00": {
+      "main": [
+        [
+          {
+            "node": "Дата_тренеровка",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update_state_zaryadka": {
+      "main": [
+        [
+          {
+            "node": "Pass_exercise_data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read_config": {
+      "main": [
+        [
+          {
+            "node": "Auto_fill_schedule",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto_fill_schedule": {
+      "main": [
+        [
+          {
+            "node": "Check_need_fill",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check_need_fill": {
+      "main": [
+        [
+          {
+            "node": "Prepare_rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "рассписание",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare_rows": {
+      "main": [
+        [
+          {
+            "node": "Write_schedule",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write_schedule": {
+      "main": [
+        [
+          {
+            "node": "Prepare_config_update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare_config_update": {
+      "main": [
+        [
+          {
+            "node": "Update_config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update_config": {
+      "main": [
+        [
+          {
+            "node": "рассписание",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "zaryadka": {
+      "main": [
+        [
+          {
+            "node": "Check_otsypnoy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pass_schedule_data": {
+      "main": [
+        [
+          {
+            "node": "zaryadka",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "отправка сообщения": {
+      "main": [
+        []
+      ]
+    },
+    "Build_morning_message": {
+      "main": [
+        [
+          {
+            "node": "отправка сообщения",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check_otsypnoy": {
+      "main": [
+        [
+          {
+            "node": "Code_zaryadka",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Read_state_zaryadka_router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check_type_05": {
+      "main": [
+        [
+          {
+            "node": "Next_exercise_05",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Next_exercise_05",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check_auto_continue": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "isLast_05",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pass_exercise_data": {
+      "main": [
+        [
+          {
+            "node": "Check_auto_continue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "проверка_тренеровка есть/нет": {
+      "main": [
+        [
+          {
+            "node": "Split_groups_тренеровка",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check_type_16": {
+      "main": [
+        [
+          {
+            "node": "Next_exercise_16",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Next_exercise_16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pass_exercise_data_16": {
+      "main": [
+        [
+          {
+            "node": "Check_auto_continue_16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check_auto_continue_16": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "isLast_16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Read_state_training_router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "видео упр.тренеровка": {
+      "main": [
+        [
+          {
+            "node": "Update_state_training",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "триггер 12 мин": {
+      "main": [
+        [
+          {
+            "node": "Read_state_тренировка",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read_state_тренировка": {
+      "main": [
+        [
+          {
+            "node": "Check_delay_12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check_delay_12": {
+      "main": [
+        [
+          {
+            "node": "Check_ready_delay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update_delay_тренировка": {
+      "main": [
+        []
+      ]
+    },
+    "Check_ready_delay": {
+      "main": [
+        [
+          {
+            "node": "Clear_delay_тренировка",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear_delay_тренировка": {
+      "main": [
+        [
+          {
+            "node": "Пора_начинать",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Пора_начинать": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "47560be9-17f9-4903-a862-8aed15c737da",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b0e8514b1457e5090e2225e99f9f50660f9c49f41d10656208cad3172c7140bf"
+  },
+  "id": "IS8PEvUM52wtEgNw",
+  "tags": [
+    {
+      "updatedAt": "2026-02-02T11:33:38.721Z",
+      "createdAt": "2026-02-02T11:33:38.721Z",
+      "id": "91W9gOZYKmZTb4ld",
+      "name": "Личные проекты"
+    }
+  ]
+}
